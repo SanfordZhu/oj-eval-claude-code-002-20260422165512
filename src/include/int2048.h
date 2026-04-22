@@ -19,7 +19,18 @@
 
 namespace sjtu {
 class int2048 {
-  // todo
+private:
+  std::vector<uint32_t> d;
+  bool neg;
+  static constexpr uint32_t BASE = 1000000000u;
+
+  void trim();
+  int cmp_abs(const int2048 &) const;
+  void add_abs(const int2048 &);
+  void sub_abs(const int2048 &);
+  static int2048 mul_abs(const int2048 &, const int2048 &);
+  static void divmod_abs(const int2048 &a, const int2048 &b, int2048 &q, int2048 &r);
+
 public:
   // Constructors
   int2048();
